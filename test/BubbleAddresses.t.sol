@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: Apache-2.0
+pragma solidity ^0.8.26;
+
+import {BubbleAddresses} from "../contracts/bubble/BubbleAddresses.sol";
+
+/// The Foundry cheatcodes this test uses, so it needs no forge-std dependency.
+interface Vm {
+    function chainId(uint256 newChainId) external;
+    function expectRevert(bytes calldata revertData) external;
+}
+
+/// Exposes the internal library getters so a test can call them and expect reverts.
+contract BubbleAddressesHarness {
+    function all() external view returns (address acl, address handler, address verifier) {
+        return (BubbleAddresses.gcAcl(), BubbleAddresses.gcHandler(), BubbleAddresses.gcDecryptionVerifier());
+    }
+
+    function gcAcl() external view returns (address) {
+        return BubbleAddresses.gcAcl();
+    }
+
+    function gcHandler() external view returns (address) {
+        return BubbleAddresses.gcHandler();
+    }
+
+    function gcDecryptionVerifier() external view returns (address) {
+        return BubbleAddresses.gcDecryptionVerifier();
+    }
+}
+
+/// Run with `forge test`. Pins the addresses of every chain the library supports, so a typo or a swapped getter
+/// fails here instead of at runtime on that chain.
+contract BubbleAddressesTest {
+    Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
+    BubbleAddressesHarness private harness = new BubbleAddressesHarness();
+
+    function _assertChain(uint256 chainId, address acl, address handler, address verifier) private {
+        vm.chainId(chainId);
+        (address a, address h, address v) = harness.all();
+        require(a == acl, "gcAcl");
+        require(h == handler, "gcHandler");
+        require(v == verifier, "gcDecryptionVerifier");
+    }
+
+    /// Each getter on its own, so a missing revert in any one of them fails.
+    function _assertUnsupported(uint256 chainId) private {
+        vm.chainId(chainId);
+        bytes memory err = abi.encodeWithSelector(BubbleAddresses.UnsupportedBubbleChain.selector, chainId);
+        vm.expectRevert(err);
+        harness.gcAcl();
+        vm.expectRevert(err);
+        harness.gcHandler();
+        vm.expectRevert(err);
+        harness.gcDecryptionVerifier();
+    }
+
+    function test_celoMainnet() external {
+        _assertChain(
+            42220,
+            0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6,
+            0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960,
+            0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E
+        );
+    }
+
+    function test_arbitrumSepoliaUnchanged() external {
+        _assertChain(
+            421614,
+            0x151D20043d86d406428bAc0021a74CB00eDD0166,
+            0xaf4be7A9B141c017f0C0A8226e4417392d4a50CE,
+            0x7cF497aAb98C3f37300169187FA43C7fD5584Ff0
+        );
+    }
+
+    function test_ethereumMainnet() external {
+        _assertChain(
+            1,
+            0xDaA920259d039410b537959c7E920f58AF8877AD,
+            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
+            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+        );
+    }
+
+    function test_arbitrumOne() external {
+        _assertChain(
+            42161,
+            0xDaA920259d039410b537959c7E920f58AF8877AD,
+            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
+            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+        );
+    }
+
+    function test_polygon() external {
+        _assertChain(
+            137,
+            0xDaA920259d039410b537959c7E920f58AF8877AD,
+            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
+            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+        );
+    }
+
+    function test_sepolia() external {
+        _assertChain(
+            11155111,
+            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A,
+            0xDaA920259d039410b537959c7E920f58AF8877AD,
+            0x336646CF32aD1EdB82a8e31eE94DB1Be91932aea
+        );
+    }
+
+    function test_privateEthereum() external {
+        _assertChain(
+            50505070,
+            0xDaA920259d039410b537959c7E920f58AF8877AD,
+            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
+            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+        );
+    }
+
+    function test_celoTestnetsUnsupported() external {
+        _assertUnsupported(44787); // Alfajores
+        _assertUnsupported(11142220); // Celo Sepolia
+    }
+}
