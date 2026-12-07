@@ -32,6 +32,7 @@ Network-specific Bubble core addresses are selected inside the Solidity package 
 | Ethereum mainnet | `1` |
 | Arbitrum One | `42161` |
 | Polygon | `137` |
+| Celo | `42220` |
 | Sepolia | `11155111` |
 | Arbitrum Sepolia | `421614` |
 
