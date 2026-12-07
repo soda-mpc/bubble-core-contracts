@@ -38,7 +38,8 @@ Network-specific Bubble core addresses are selected inside the Solidity package 
 
 Unsupported chains revert with `UnsupportedBubbleChain(chainId)`.
 
-`forge test` checks the addresses each chain resolves to (`test/BubbleAddresses.t.sol`, no dependencies).
+`forge test` checks the addresses every supported chain resolves to, and that other chains revert
+(`test/BubbleAddresses.t.sol`, no dependencies).
 
 ## Layout
 
