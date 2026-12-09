@@ -68,6 +68,17 @@ This package intentionally has no `main`, `exports`, or runtime JavaScript API. 
 
 Bump `version` in `package.json` when you cut a release.
 
+### 0.1.0
+
+- The final Bubble deployments: new GCACL, GCHandler and decryption verifier on Ethereum, Polygon, Arbitrum One and
+  Sepolia, and Avalanche C-Chain added. Celo and Arbitrum Sepolia are unchanged.
+- The note API (`verifyNote`, `permit` with confirmations, `releaseBlock`, the transient insert grant) replaces
+  `oprfBurn`, which is removed.
+
+The addresses are compiled into every contract that uses this package. A contract deployed against `0.0.1` keeps
+calling the previous Bubble deployment on its chain, and the new deployment does not know the handles or permits it
+created there. So do not upgrade such a proxy to an implementation built against `0.1.0`: deploy a new contract.
+
 ## License
 
 Apache License 2.0. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
