@@ -33,6 +33,7 @@ Network-specific Bubble core addresses are selected inside the Solidity package 
 | Arbitrum One | `42161` |
 | Polygon | `137` |
 | Celo | `42220` |
+| Avalanche C-Chain | `43114` |
 | Sepolia | `11155111` |
 | Arbitrum Sepolia | `421614` |
 | Soda private Ethereum (internal) | `50505070` |

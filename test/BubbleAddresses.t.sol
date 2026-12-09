@@ -63,6 +63,15 @@ contract BubbleAddressesTest {
         );
     }
 
+    function test_avalancheMainnet() external {
+        _assertChain(
+            43114,
+            0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6,
+            0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960,
+            0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E
+        );
+    }
+
     function test_arbitrumSepolia() external {
         _assertChain(
             421614,
@@ -75,36 +84,36 @@ contract BubbleAddressesTest {
     function test_ethereumMainnet() external {
         _assertChain(
             1,
-            0xDaA920259d039410b537959c7E920f58AF8877AD,
-            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
-            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+            0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6,
+            0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960,
+            0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E
         );
     }
 
     function test_arbitrumOne() external {
         _assertChain(
             42161,
-            0xDaA920259d039410b537959c7E920f58AF8877AD,
-            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
-            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+            0xb245bfe0e8D4675cC16dd081B8b2A56Dd55332f1,
+            0xa2730c7F4a134AF53dEeEa817E94491f08332831,
+            0x6CaB774Fb862eC36F5793d1f20266ca7B52ad79A
         );
     }
 
     function test_polygon() external {
         _assertChain(
             137,
-            0xDaA920259d039410b537959c7E920f58AF8877AD,
-            0xB7D075b6B72DDdc0bFeC42c4dC3bB669dA4BbBEF,
-            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A
+            0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6,
+            0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960,
+            0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E
         );
     }
 
     function test_sepolia() external {
         _assertChain(
             11155111,
-            0xec8176d47bF788d71215ed4C33fD26Dc89B9121A,
-            0xDaA920259d039410b537959c7E920f58AF8877AD,
-            0x336646CF32aD1EdB82a8e31eE94DB1Be91932aea
+            0x042bb9e9F4b6503D63E6b56b39114A634cd60a6b,
+            0xC2Aa72578ae69092D60C9Cd8e2DFC8D5FEE3dF15,
+            0x61C0D5211F85Db7367fb18bB3D0D94a0f6b8E578
         );
     }
 
@@ -120,5 +129,9 @@ contract BubbleAddressesTest {
     function test_celoTestnetsUnsupported() external {
         _assertUnsupported(44787); // Alfajores
         _assertUnsupported(11142220); // Celo Sepolia
+    }
+
+    function test_avalancheFujiUnsupported() external {
+        _assertUnsupported(43113); // Fuji
     }
 }
