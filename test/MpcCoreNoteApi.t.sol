@@ -82,7 +82,7 @@ contract MpcCoreNoteApiTest {
     function test_transientInsertPermission() external {
         bytes memory sig = hex"0102";
         harness.transientInsertPermission(address(0xA11CE), 7, sig);
-        _eq(acl.lastCall(), abi.encodeCall(GCACL.transientInsertPermission, (address(0xA11CE), 7, sig)), "calldata");
+        _eq(acl.lastCall(), abi.encodeWithSignature("transientInsertPermission(address,uint256,bytes)", address(0xA11CE), uint256(7), sig), "calldata");
     }
 
     function test_permitWithConfirmations() external {
@@ -107,7 +107,7 @@ contract MpcCoreNoteApiTest {
         require(q == 77, "returns qBurned");
         _eq(
             verifier.lastCall(),
-            abi.encodeCall(GCDecryptionVerifier.verifyNote, (5, uint128(9), 77, address(0xA11CE), sigs)),
+            abi.encodeWithSignature("verifyNote(uint256,uint128,uint256,address,bytes[])", uint256(5), uint128(9), uint256(77), address(0xA11CE), sigs),
             "calldata"
         );
     }
