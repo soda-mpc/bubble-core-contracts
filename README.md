@@ -41,9 +41,10 @@ Unsupported chains revert with `UnsupportedBubbleChain(chainId)`.
 
 Notes are spent with off-chain burns: `MpcCore.verifyNote` checks the evaluators' signatures over a burn. The
 on-chain `oprfBurn` is gone, because the Bubble cores no longer run it; a contract that still calls it fails to
-compile against this package instead of reverting after it has minted notes. The internal private Ethereum chain
-(`50505070`) still points at an older core with neither `verifyNote` nor the transient insert grant, so notes
-cannot be spent there with this package.
+compile against this package instead of reverting after it has minted notes. Ethereum (`1`), Arbitrum One
+(`42161`), Polygon (`137`), Sepolia (`11155111`) and the internal private Ethereum chain (`50505070`) still point
+at an older core with neither `verifyNote`, `releaseBlock`, the transient insert grant nor `permit` with
+confirmations, so the note API reverts there; use it only on Arbitrum Sepolia and Celo.
 
 `forge test` runs two suites, with no dependencies:
 - `test/BubbleAddresses.t.sol` checks the addresses every supported chain resolves to, and that other chains revert.

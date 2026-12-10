@@ -35,6 +35,7 @@ interface GCExtendedOperations {
     function ValidateCiphertext(bytes1 metaData, address userAddress, uint256 ciphertextHigh, uint256 ciphertextLow) external returns (uint256 result);
     function RequestDecryption(uint256 decryptID, uint256[] calldata handles, bytes4 callbackSelector) external;
     function OprfMint(uint256 key, uint256 q) external returns (uint256 x, uint256 y);
+    function getHandleVersion() external pure returns (uint8 major, uint8 minor, uint8 patch);
 }
 
 interface GCACL {

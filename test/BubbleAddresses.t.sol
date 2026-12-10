@@ -63,7 +63,7 @@ contract BubbleAddressesTest {
         );
     }
 
-    function test_arbitrumSepoliaUnchanged() external {
+    function test_arbitrumSepolia() external {
         _assertChain(
             421614,
             0x151D20043d86d406428bAc0021a74CB00eDD0166,
