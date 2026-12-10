@@ -131,32 +131,99 @@ library MpcCore {
         return GCACL(BubbleAddresses.gcAcl()).isContractInsertPermitted(permitter, permittee, contractAddress);
     }
 
+    /// Consumes a user-signed grant so this contract may validateCiphertext on behalf of `user` for the rest of this transaction.
+    /// `nonce` must be the user's current transientInsertNonce and is the value the user signed; GCACL rejects any other
+    /// nonce with TransientInsertInvalidNonce before checking the signature, and increments it on success.
+    ///
+    /// Security note for integrators: the grant binds (nonce, user, this contract) only. It does not bind the sender of
+    /// the transaction, the function being called, or any argument. A signature seen in the mempool can be replayed by
+    /// anyone through any entrypoint of this contract before the intended call lands, and while the grant is live every
+    /// validateCiphertext this contract performs with `userAddress == user` is accepted. Treat every non-signature
+    /// argument of an entrypoint that consumes a grant as attacker-controlled, and never let "a ciphertext labelled with
+    /// `user`" stand in for `user`'s authority over `user`'s balance. Authorization of the action itself belongs in a
+    /// separate user signature over the payload (for example EIP-3009 executeWithAuthorization).
+    function transientInsertPermission(address user, uint256 nonce, bytes memory signature) internal {
+        GCACL(BubbleAddresses.gcAcl()).transientInsertPermission(user, nonce, signature);
+    }
+
+    function isTransientInsertPermitted(address user, address contractAddress) internal view returns (bool) {
+        return GCACL(BubbleAddresses.gcAcl()).isTransientInsertPermitted(user, contractAddress);
+    }
+
+    /// Exactly the check GCHandler applies when tx.origin != userAddress: transient grant OR full insert permission.
+    function isInsertPermitted(address permitter, address permittee) internal view returns (bool) {
+        return GCACL(BubbleAddresses.gcAcl()).isInsertPermitted(permitter, permittee);
+    }
+
+    function transientInsertNonce(address user) internal view returns (uint256) {
+        return GCACL(BubbleAddresses.gcAcl()).transientInsertNonce(user);
+    }
+
+    function transientInsertPermissionDigest(address user, uint256 nonce, address contractAddress) internal view returns (bytes32) {
+        return GCACL(BubbleAddresses.gcAcl()).transientInsertPermissionDigest(user, nonce, contractAddress);
+    }
+
     function permit(gtBool handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtBool.unwrap(handle), account);
+    }
+
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtBool handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtBool.unwrap(handle), account, confirmations);
     }
 
     function permit(gtUint8 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint8.unwrap(handle), account);
     }
 
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtUint8 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint8.unwrap(handle), account, confirmations);
+    }
+
     function permit(gtUint16 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint16.unwrap(handle), account);
+    }
+
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtUint16 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint16.unwrap(handle), account, confirmations);
     }
 
     function permit(gtUint32 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint32.unwrap(handle), account);
     }
 
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtUint32 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint32.unwrap(handle), account, confirmations);
+    }
+
     function permit(gtUint64 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint64.unwrap(handle), account);
+    }
+
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtUint64 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint64.unwrap(handle), account, confirmations);
     }
 
      function permit(gtUint128 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint128.unwrap(handle), account);
     }
 
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtUint128 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint128.unwrap(handle), account, confirmations);
+    }
+
     function permit(gtUint256 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint256.unwrap(handle), account);
+    }
+
+    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    function permit(gtUint256 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint256.unwrap(handle), account, confirmations);
     }
 
     function permitThis(gtBool handle) internal {
@@ -327,6 +394,36 @@ library MpcCore {
         return GCACL(BubbleAddresses.gcAcl()).isPermittedPersistent(gtUint256.unwrap(handle), account);
     }
 
+    /// The chain's own block from which the persistent permit of `account` on `handle` takes effect (see
+    /// permit(handle, account, confirmations)), or 0 if the pair was never permitted.
+    function releaseBlock(gtBool handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtBool.unwrap(handle), account);
+    }
+
+    function releaseBlock(gtUint8 handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint8.unwrap(handle), account);
+    }
+
+    function releaseBlock(gtUint16 handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint16.unwrap(handle), account);
+    }
+
+    function releaseBlock(gtUint32 handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint32.unwrap(handle), account);
+    }
+
+    function releaseBlock(gtUint64 handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint64.unwrap(handle), account);
+    }
+
+    function releaseBlock(gtUint128 handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint128.unwrap(handle), account);
+    }
+
+    function releaseBlock(gtUint256 handle, address account) internal view returns (uint64) {
+        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint256.unwrap(handle), account);
+    }
+
 // =========== OPRF Operations ===========
 
     function oprfMint(gtUint128 key, gtUint256 q) internal returns (gtUint128, gtUint128) {
@@ -335,9 +432,22 @@ library MpcCore {
         return (gtUint128.wrap(x), gtUint128.wrap(y));
     }
 
-    function oprfBurn(gtUint128 key, gtUint128 x, gtUint256 q, uint128 y) internal returns (gtUint256) {
-        return gtUint256.wrap(GCExtendedOperations(BubbleAddresses.gcHandler()).
-            OprfBurn(gtUint128.unwrap(key), gtUint128.unwrap(x), gtUint256.unwrap(q), y));
+    /// @notice Verifies the evaluators' signatures over an off-chain burn of a note minted under `key`, and
+    ///         permits the burned quantity to the calling contract. Reverts if they do not verify: it never
+    ///         returns without a verified burn.
+    /// @dev    The verifier keeps no record of spent notes: the same signed burn verifies again on every
+    ///         call. The calling contract must record `y` and refuse a note it has already spent before it
+    ///         calls this. `qBurned` does not identify the note: one note can be signed under any number of
+    ///         `qBurned` handles, so a contract that recorded `qBurned` instead of `y` would spend a note twice.
+    ///
+    ///         Security note for integrators: the evaluators sign (this contract, `key`, `y`, `qBurned`,
+    ///         `user`), not the transaction sender. A signed burn seen in the mempool can be submitted by anyone,
+    ///         through any entrypoint of this contract, before the intended call lands. So credit the burned
+    ///         quantity to `user` only, never to `msg.sender` or to a recipient the caller passes in, and expect
+    ///         the honest transaction to revert once a front-run has spent the note (its `y` is then recorded).
+    function verifyNote(gtUint128 key, uint128 y, uint256 qBurned, address user, bytes[] memory signatures) internal returns (gtUint256) {
+        GCDecryptionVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyNote(gtUint128.unwrap(key), y, qBurned, user, signatures);
+        return gtUint256.wrap(qBurned);
     }
 
 

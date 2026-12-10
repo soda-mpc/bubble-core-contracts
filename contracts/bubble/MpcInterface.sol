@@ -35,12 +35,13 @@ interface GCExtendedOperations {
     function ValidateCiphertext(bytes1 metaData, address userAddress, uint256 ciphertextHigh, uint256 ciphertextLow) external returns (uint256 result);
     function RequestDecryption(uint256 decryptID, uint256[] calldata handles, bytes4 callbackSelector) external;
     function OprfMint(uint256 key, uint256 q) external returns (uint256 x, uint256 y);
-    function OprfBurn(uint256 key, uint256 x, uint256 q, uint256 y) external returns (uint256 qBurned);
 }
 
 interface GCACL {
 
     function permit(uint256 handle, address account) external;
+    function permit(uint256 handle, address account, uint32 confirmations) external;
+    function releaseBlock(uint256 handle, address account) external view returns (uint64);
     function permitTransient(uint256 handle, address account) external;
     function isPermitted(uint256 handle, address account) external view returns (bool);
     function isPermittedTransient(uint256 handle, address account) external view returns (bool);
@@ -62,6 +63,13 @@ interface GCACL {
     function revokeContractInsertPermission(address permittee, address contractAddress) external;
     function isFullInsertPermitted(address permitter, address permittee) external view returns (bool);
     function isContractInsertPermitted(address permitter, address permittee, address contractAddress) external view returns (bool);
+
+    /// Transient insert grant (user-signed, valid for one transaction)
+    function transientInsertPermission(address user, uint256 nonce, bytes calldata signature) external;
+    function isTransientInsertPermitted(address user, address contractAddress) external view returns (bool);
+    function isInsertPermitted(address permitter, address permittee) external view returns (bool);
+    function transientInsertNonce(address user) external view returns (uint256);
+    function transientInsertPermissionDigest(address user, uint256 nonce, address contractAddress) external view returns (bytes32);
 }
 
 interface GCDecryptionVerifier {
@@ -70,4 +78,14 @@ interface GCDecryptionVerifier {
         bytes[] memory decryptedResult,
         bytes[] memory signatures
     ) external returns (bool);
+
+    function verifyNote(uint256 keyHandle, uint128 y, uint256 qBurned, address user, bytes[] calldata signatures) external;
+}
+
+/// @notice What a token whose notes are burned off-chain exposes. Bubble reads the key from the token a burn
+///         names, so which key a note is burned under is the token's choice, never the requester's; the token
+///         must be permitted on the handle it returns.
+interface NoteToken {
+    /// @notice Handle of the OPRF key the token's notes are minted under.
+    function tokenKeyHandle() external view returns (uint256);
 }

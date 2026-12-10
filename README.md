@@ -32,10 +32,27 @@ Network-specific Bubble core addresses are selected inside the Solidity package 
 | Ethereum mainnet | `1` |
 | Arbitrum One | `42161` |
 | Polygon | `137` |
+| Celo | `42220` |
 | Sepolia | `11155111` |
 | Arbitrum Sepolia | `421614` |
+| Soda private Ethereum (internal) | `50505070` |
 
 Unsupported chains revert with `UnsupportedBubbleChain(chainId)`.
+
+Notes are spent with off-chain burns: `MpcCore.verifyNote` checks the evaluators' signatures over a burn. The
+on-chain `oprfBurn` is removed from this package, because the current Bubble cores (Arbitrum Sepolia and Celo)
+no longer have it; a contract that still calls it fails to compile instead of reverting after it has minted notes.
+
+Ethereum (`1`), Arbitrum One (`42161`), Polygon (`137`), Sepolia (`11155111`) and the internal private Ethereum
+chain (`50505070`) still point at an older core. It still has `OprfMint` and `OprfBurn`, but none of `verifyNote`,
+`releaseBlock`, the transient insert grant or `permit` with confirmations. On those chains the note API reverts,
+and **do not call `oprfMint`**: it succeeds, but this package has no way to spend the notes it mints.
+
+`forge test` runs two suites, with no dependencies:
+- `test/BubbleAddresses.t.sol` checks the addresses every supported chain resolves to, and that other chains revert.
+- `test/MpcCoreNoteApi.t.sol` pins the calldata of the note-API wrappers (`transientInsertPermission`, `permit` with
+  confirmations, `releaseBlock`, `verifyNote`) against recording mocks, and that `verifyNote` reverts when the
+  verifier does.
 
 ## Layout
 
