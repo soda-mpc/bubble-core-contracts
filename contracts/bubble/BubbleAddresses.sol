@@ -12,6 +12,7 @@ library BubbleAddresses {
     uint256 internal constant CHAIN_PRIVATE_ETHEREUM = 50505070;
     uint256 internal constant CHAIN_CELO = 42220;
     uint256 internal constant CHAIN_AVALANCHE = 43114;
+    uint256 internal constant CHAIN_ROBINHOOD = 4663;
 
     function gcAcl() internal view returns (address) {
         uint256 chainId = block.chainid;
@@ -24,6 +25,7 @@ library BubbleAddresses {
         if (chainId == CHAIN_POLYGON) return 0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6;
         if (chainId == CHAIN_CELO) return 0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6;
         if (chainId == CHAIN_AVALANCHE) return 0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6;
+        if (chainId == CHAIN_ROBINHOOD) return 0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6;
         revert UnsupportedBubbleChain(chainId);
     }
 
@@ -38,6 +40,7 @@ library BubbleAddresses {
         if (chainId == CHAIN_POLYGON) return 0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960;
         if (chainId == CHAIN_CELO) return 0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960;
         if (chainId == CHAIN_AVALANCHE) return 0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960;
+        if (chainId == CHAIN_ROBINHOOD) return 0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960;
         revert UnsupportedBubbleChain(chainId);
     }
 
@@ -52,6 +55,7 @@ library BubbleAddresses {
         if (chainId == CHAIN_POLYGON) return 0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E;
         if (chainId == CHAIN_CELO) return 0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E;
         if (chainId == CHAIN_AVALANCHE) return 0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E;
+        if (chainId == CHAIN_ROBINHOOD) return 0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E;
 
         revert UnsupportedBubbleChain(chainId);
     }
