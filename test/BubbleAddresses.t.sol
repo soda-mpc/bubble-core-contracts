@@ -72,6 +72,15 @@ contract BubbleAddressesTest {
         );
     }
 
+    function test_robinhoodMainnet() external {
+        _assertChain(
+            4663,
+            0x6d367E9D7e160a38dd593D1D41Eb3c9D4f8930a6,
+            0x5a86e46958A1DB4eb00c19B7CE0FD7ea3801c960,
+            0xfAF57a0BD933ac1a30f156a712bfE52e4436ea8E
+        );
+    }
+
     function test_arbitrumSepolia() external {
         _assertChain(
             421614,
@@ -133,5 +142,9 @@ contract BubbleAddressesTest {
 
     function test_avalancheFujiUnsupported() external {
         _assertUnsupported(43113); // Fuji
+    }
+
+    function test_robinhoodTestnetUnsupported() external {
+        _assertUnsupported(46630);
     }
 }

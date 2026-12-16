@@ -34,6 +34,7 @@ Network-specific Bubble core addresses are selected inside the Solidity package 
 | Polygon | `137` |
 | Celo | `42220` |
 | Avalanche C-Chain | `43114` |
+| Robinhood Chain | `4663` |
 | Sepolia | `11155111` |
 | Arbitrum Sepolia | `421614` |
 | Soda private Ethereum (internal) | `50505070` |
@@ -67,6 +68,11 @@ This package intentionally has no `main`, `exports`, or runtime JavaScript API. 
 ## Versioning
 
 Bump `version` in `package.json` when you cut a release.
+
+### 0.1.1
+
+- Adds Robinhood Chain (`4663`), which has the same addresses as Ethereum, Polygon, Celo and Avalanche C-Chain.
+  Addresses on the other chains are unchanged.
 
 ### 0.1.0
 
