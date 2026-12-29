@@ -2,7 +2,6 @@
 pragma solidity ^0.8.26;
 
 import "./MpcCore.sol";
-import {GCDecryptionVerifier} from "./MpcInterface.sol";
 import {BubbleAddresses} from "./BubbleAddresses.sol";
 
 abstract contract DecryptionCaller {
@@ -60,6 +59,12 @@ abstract contract DecryptionCaller {
         decryptHandles[decryptID]= handles;  
     }
 
+    /// @notice Clear the handles of the decryption corresponding to the decryptID
+    /// @param decryptID The ID of the decryption
+    function clearDecryptHandles(uint256 decryptID) internal {
+        delete decryptHandles[decryptID];
+    }
+
     /// @notice Get the handles of the decryption corresponding to the decryptID
     /// @param decryptID The ID of the decryption
     /// @return The handles of the decryption
@@ -71,6 +76,8 @@ abstract contract DecryptionCaller {
     }
 
     /// @notice Verify the signatures of the decryption
+    /// @dev It does not check the sender and keeps the handles, so the same result verifies again for anyone who
+    ///      submits it. A function that must run once per request calls `clearDecryptHandles(decryptID)` in its body.
     /// @param decryptID The ID of the decryption
     /// @param outputs The output of the decryption
     /// @param signatures The signatures of the decryption
@@ -92,7 +99,7 @@ abstract contract DecryptionCaller {
     /// @param signatures The signatures of the decryption
     /// @return True if the signatures are valid, false otherwise
     function verifySignatures(uint256[] memory handles, bytes[] memory outputs, bytes[] memory signatures) internal returns (bool) {
-        return GCDecryptionVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyDecryptionSignatures(handles, outputs, signatures);
+        return GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyDecryptionSignatures(handles, outputs, signatures);
     }
 
 

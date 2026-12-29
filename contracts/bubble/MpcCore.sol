@@ -167,61 +167,56 @@ library MpcCore {
         GCACL(BubbleAddresses.gcAcl()).permit(gtBool.unwrap(handle), account);
     }
 
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
-    function permit(gtBool handle, address account, uint32 confirmations) internal {
-        GCACL(BubbleAddresses.gcAcl()).permit(gtBool.unwrap(handle), account, confirmations);
-    }
-
     function permit(gtUint8 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint8.unwrap(handle), account);
-    }
-
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
-    function permit(gtUint8 handle, address account, uint32 confirmations) internal {
-        GCACL(BubbleAddresses.gcAcl()).permit(gtUint8.unwrap(handle), account, confirmations);
     }
 
     function permit(gtUint16 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint16.unwrap(handle), account);
     }
 
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
-    function permit(gtUint16 handle, address account, uint32 confirmations) internal {
-        GCACL(BubbleAddresses.gcAcl()).permit(gtUint16.unwrap(handle), account, confirmations);
-    }
-
     function permit(gtUint32 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint32.unwrap(handle), account);
-    }
-
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
-    function permit(gtUint32 handle, address account, uint32 confirmations) internal {
-        GCACL(BubbleAddresses.gcAcl()).permit(gtUint32.unwrap(handle), account, confirmations);
     }
 
     function permit(gtUint64 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint64.unwrap(handle), account);
     }
 
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
-    function permit(gtUint64 handle, address account, uint32 confirmations) internal {
-        GCACL(BubbleAddresses.gcAcl()).permit(gtUint64.unwrap(handle), account, confirmations);
-    }
-
      function permit(gtUint128 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint128.unwrap(handle), account);
-    }
-
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
-    function permit(gtUint128 handle, address account, uint32 confirmations) internal {
-        GCACL(BubbleAddresses.gcAcl()).permit(gtUint128.unwrap(handle), account, confirmations);
     }
 
     function permit(gtUint256 handle, address account) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint256.unwrap(handle), account);
     }
 
-    /// Permits `handle` to `account` only once `confirmations` blocks follow this one (GCACL release block).
+    /// Permits with a confirmation requirement: the permit takes effect, on-chain and off-chain, only once
+    /// `confirmations` blocks follow it.
+    function permit(gtBool handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtBool.unwrap(handle), account, confirmations);
+    }
+
+    function permit(gtUint8 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint8.unwrap(handle), account, confirmations);
+    }
+
+    function permit(gtUint16 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint16.unwrap(handle), account, confirmations);
+    }
+
+    function permit(gtUint32 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint32.unwrap(handle), account, confirmations);
+    }
+
+    function permit(gtUint64 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint64.unwrap(handle), account, confirmations);
+    }
+
+    function permit(gtUint128 handle, address account, uint32 confirmations) internal {
+        GCACL(BubbleAddresses.gcAcl()).permit(gtUint128.unwrap(handle), account, confirmations);
+    }
+
     function permit(gtUint256 handle, address account, uint32 confirmations) internal {
         GCACL(BubbleAddresses.gcAcl()).permit(gtUint256.unwrap(handle), account, confirmations);
     }
@@ -394,36 +389,6 @@ library MpcCore {
         return GCACL(BubbleAddresses.gcAcl()).isPermittedPersistent(gtUint256.unwrap(handle), account);
     }
 
-    /// The chain's own block from which the persistent permit of `account` on `handle` takes effect (see
-    /// permit(handle, account, confirmations)), or 0 if the pair was never permitted.
-    function releaseBlock(gtBool handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtBool.unwrap(handle), account);
-    }
-
-    function releaseBlock(gtUint8 handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint8.unwrap(handle), account);
-    }
-
-    function releaseBlock(gtUint16 handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint16.unwrap(handle), account);
-    }
-
-    function releaseBlock(gtUint32 handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint32.unwrap(handle), account);
-    }
-
-    function releaseBlock(gtUint64 handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint64.unwrap(handle), account);
-    }
-
-    function releaseBlock(gtUint128 handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint128.unwrap(handle), account);
-    }
-
-    function releaseBlock(gtUint256 handle, address account) internal view returns (uint64) {
-        return GCACL(BubbleAddresses.gcAcl()).releaseBlock(gtUint256.unwrap(handle), account);
-    }
-
 // =========== OPRF Operations ===========
 
     function oprfMint(gtUint128 key, gtUint256 q) internal returns (gtUint128, gtUint128) {
@@ -433,21 +398,73 @@ library MpcCore {
     }
 
     /// @notice Verifies the evaluators' signatures over an off-chain burn of a note minted under `key`, and
-    ///         permits the burned quantity to the calling contract. Reverts if they do not verify: it never
-    ///         returns without a verified burn.
+    ///         permits the burned quantity to the calling contract. Reverts if they do not verify.
     /// @dev    The verifier keeps no record of spent notes: the same signed burn verifies again on every
     ///         call. The calling contract must record `y` and refuse a note it has already spent before it
     ///         calls this. `qBurned` does not identify the note: one note can be signed under any number of
     ///         `qBurned` handles, so a contract that recorded `qBurned` instead of `y` would spend a note twice.
-    ///
-    ///         Security note for integrators: the evaluators sign (this contract, `key`, `y`, `qBurned`,
-    ///         `user`), not the transaction sender. A signed burn seen in the mempool can be submitted by anyone,
-    ///         through any entrypoint of this contract, before the intended call lands. So credit the burned
-    ///         quantity to `user` only, never to `msg.sender` or to a recipient the caller passes in, and expect
-    ///         the honest transaction to revert once a front-run has spent the note (its `y` is then recorded).
     function verifyNote(gtUint128 key, uint128 y, uint256 qBurned, address user, bytes[] memory signatures) internal returns (gtUint256) {
-        GCDecryptionVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyNote(gtUint128.unwrap(key), y, qBurned, user, signatures);
+        GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyNote(gtUint128.unwrap(key), y, qBurned, user, signatures);
         return gtUint256.wrap(qBurned);
+    }
+
+// =========== Off-chain validated inputs ===========
+
+    // The bits of a handle that hold its type, as Constants.sol of the core contracts declares them.
+    uint256 private constant HANDLE_TYPE_SHIFT = 24;
+    uint256 private constant HANDLE_TYPE_BITS = 0xFF;
+
+    /// @notice The handle does not carry the type the contract takes it as.
+    error InputTypeMismatch(uint256 handle, MPC_TYPE expected);
+
+    function verifyInputOfType(uint256 handle, MPC_TYPE expected, bytes[] memory signatures) private {
+        if ((handle >> HANDLE_TYPE_SHIFT) & HANDLE_TYPE_BITS != uint256(expected)) {
+            revert InputTypeMismatch(handle, expected);
+        }
+        GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyInput(handle, msg.sender, signatures);
+    }
+
+    /// @notice Verifies the evaluators' signatures over a handle the user interactor's ValidateCiphertext
+    ///         returned for the caller of the calling contract, and permits the handle to the calling
+    ///         contract for this transaction. Reverts if the handle is of another type or the signatures
+    ///         do not verify.
+    /// @dev    The signatures name `msg.sender`, the account that calls the contract, so they verify only in
+    ///         a call that account makes: the handle is the input of the contract's caller.
+    ///         The verifier keeps no record of used signatures: the same handle verifies again on every call.
+    ///         A contract that must take an input only once has to record the handle and refuse it on a later call.
+    function verifyInput(gtBool handle, bytes[] memory signatures) internal returns (gtBool) {
+        verifyInputOfType(gtBool.unwrap(handle), MPC_TYPE.SBOOL_T, signatures);
+        return handle;
+    }
+
+    function verifyInput(gtUint8 handle, bytes[] memory signatures) internal returns (gtUint8) {
+        verifyInputOfType(gtUint8.unwrap(handle), MPC_TYPE.SUINT8_T, signatures);
+        return handle;
+    }
+
+    function verifyInput(gtUint16 handle, bytes[] memory signatures) internal returns (gtUint16) {
+        verifyInputOfType(gtUint16.unwrap(handle), MPC_TYPE.SUINT16_T, signatures);
+        return handle;
+    }
+
+    function verifyInput(gtUint32 handle, bytes[] memory signatures) internal returns (gtUint32) {
+        verifyInputOfType(gtUint32.unwrap(handle), MPC_TYPE.SUINT32_T, signatures);
+        return handle;
+    }
+
+    function verifyInput(gtUint64 handle, bytes[] memory signatures) internal returns (gtUint64) {
+        verifyInputOfType(gtUint64.unwrap(handle), MPC_TYPE.SUINT64_T, signatures);
+        return handle;
+    }
+
+    function verifyInput(gtUint128 handle, bytes[] memory signatures) internal returns (gtUint128) {
+        verifyInputOfType(gtUint128.unwrap(handle), MPC_TYPE.SUINT128_T, signatures);
+        return handle;
+    }
+
+    function verifyInput(gtUint256 handle, bytes[] memory signatures) internal returns (gtUint256) {
+        verifyInputOfType(gtUint256.unwrap(handle), MPC_TYPE.SUINT256_T, signatures);
+        return handle;
     }
 
 

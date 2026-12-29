@@ -46,16 +46,28 @@ Notes are spent with off-chain burns: `MpcCore.verifyNote` checks the evaluators
 on-chain `oprfBurn` is removed from this package, because the current Bubble cores no longer have it; a contract
 that still calls it fails to compile instead of reverting after it has minted notes.
 
+`verifyNote` proves the burn, not who submits it: the evaluators sign the calling contract, the key, `y`, the burned
+quantity and `user`, not the transaction sender. Anyone who sees a signed burn in the mempool can submit it first,
+through any entrypoint of the contract. So credit the burned quantity to `user` only, never to `msg.sender` or to a
+recipient the caller passes in, and expect the honest transaction to revert once a front-run has spent the note.
+
+`MpcCore.verifyInput` takes a value Bubble validated off-chain, for the account that calls your contract. That account
+can be a smart account. It names `msg.sender` as the account, so a contract called through an ERC-2771 forwarder calls
+the verifier itself, with its `_msgSender()`, and checks the handle's type (bits 24 to 31) first:
+`GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyInput(handle, _msgSender(), signatures)`. Signatures are not
+used up: the same input verifies again in a later call by the same account.
+
 The internal private Ethereum chain (`50505070`) still points at an older core. It still has `OprfMint` and
-`OprfBurn`, but none of `verifyNote`, `releaseBlock`, the transient insert grant or `permit` with confirmations.
-There the note API reverts, and **do not call `oprfMint`**: it succeeds, but this package has no way to spend the
+`OprfBurn`, but none of `verifyNote`, `verifyInput`, `releaseBlock`, the transient insert grant or `permit` with
+confirmations. There the note API reverts, and **do not call `oprfMint`**: it succeeds, but this package has no way to spend the
 notes it mints.
 
-`forge test` runs two suites, with no dependencies:
+`forge test` runs three suites, with no dependencies:
 - `test/BubbleAddresses.t.sol` checks the addresses every supported chain resolves to, and that other chains revert.
 - `test/MpcCoreNoteApi.t.sol` pins the calldata of the note-API wrappers (`transientInsertPermission`, `permit` with
-  confirmations, `releaseBlock`, `verifyNote`) against recording mocks, and that `verifyNote` reverts when the
-  verifier does.
+  confirmations, `verifyNote`) against recording mocks, and that `verifyNote` reverts when the verifier does.
+- `test/MpcCoreVerifyInput.t.sol` pins the calldata of `verifyInput`, and that each overload refuses a handle of
+  another type.
 
 ## Layout
 
@@ -69,6 +81,17 @@ This package intentionally has no `main`, `exports`, or runtime JavaScript API. 
 ## Versioning
 
 Bump `version` in `package.json` when you cut a release.
+
+### 0.2.0
+
+Matches the Bubble core v2.2.0. Addresses are unchanged on every chain.
+
+- Adds `MpcCore.verifyInput` for every type, `PULL_ONLY_CALLBACK_SELECTOR`, `DecryptionCaller.clearDecryptHandles`, and
+  `verifyInput` and `getHandleVersion` in the interfaces.
+- **Breaking:** the interface `GCDecryptionVerifier` is now `GCVerifier`. `BubbleAddresses.gcDecryptionVerifier()` keeps
+  its name.
+- **Breaking:** the `MpcCore.releaseBlock` wrappers are removed. Call
+  `GCACL(BubbleAddresses.gcAcl()).releaseBlock(handle, account)` instead.
 
 ### 0.1.2
 
