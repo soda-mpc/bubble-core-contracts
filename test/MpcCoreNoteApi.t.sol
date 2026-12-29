@@ -9,6 +9,7 @@ interface Vm {
     function chainId(uint256 newChainId) external;
     function etch(address target, bytes calldata code) external;
     function expectRevert(bytes calldata revertData) external;
+    function prank(address sender) external;
 }
 
 /// Stands in for a Bubble core contract: records the calldata of the last call and answers with a fixed word, or
@@ -19,12 +20,6 @@ contract RecordingCore {
 
     function setFailNext(bool fail) external {
         failNext = fail;
-    }
-
-    /// A view the wrapper reaches with a static call, so it cannot record: it echoes its arguments instead. A drifted
-    /// selector would land in the fallback, which writes storage and so reverts under a static call.
-    function releaseBlock(uint256 handle, address account) external pure returns (uint64) {
-        return uint64(handle) * 1000 + uint64(uint160(account) % 1000);
     }
 
     fallback(bytes calldata data) external returns (bytes memory) {
@@ -42,10 +37,6 @@ contract MpcCoreHarness {
 
     function permitDelayed(uint256 handle, address account, uint32 confirmations) external {
         MpcCore.permit(gtUint256.wrap(handle), account, confirmations);
-    }
-
-    function releaseBlock(uint256 handle, address account) external view returns (uint64) {
-        return MpcCore.releaseBlock(gtUint256.wrap(handle), account);
     }
 
     function verifyNote(uint256 key, uint128 y, uint256 qBurned, address user, bytes[] calldata signatures)
@@ -92,11 +83,6 @@ contract MpcCoreNoteApiTest {
             abi.encodeWithSignature("permit(uint256,address,uint32)", uint256(123), address(0xB0B), uint32(20)),
             "calldata"
         );
-    }
-
-    function test_releaseBlock() external {
-        // 0xB0B == 2827, so 2827 % 1000 == 827
-        require(harness.releaseBlock(123, address(0xB0B)) == 123_827, "handle and account passed through");
     }
 
     function test_verifyNote() external {
