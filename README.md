@@ -6,10 +6,10 @@ App creators install this package and import the Solidity sources directly from 
 
 ## Install
 
-Install straight from the repository:
+Install from npm:
 
 ```bash
-npm install github:soda-mpc/bubble-core-contracts
+npm install @sodalabs/bubble-core-contracts
 ```
 
 ## Usage

@@ -10,6 +10,7 @@
   "files": [
     "contracts",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ]
 }
