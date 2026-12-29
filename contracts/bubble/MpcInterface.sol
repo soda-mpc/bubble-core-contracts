@@ -5,7 +5,7 @@ pragma solidity ^0.8.26;
 // Pass it to `RequestDecryption` to have the result decrypted and signed but never pushed: the relayer
 // sends no callback. Anyone fetches the signed result from the user interactor's GetDecryption (the
 // tx data is `abi.encode(decryptID, outputs, signatures)`, with no selector in front) and submits it to
-// the contract, which verifies it with GCDecryptionVerifier. Use it when the contract must act on the
+// the contract, which verifies it with GCVerifier. Use it when the contract must act on the
 // result in the same transaction as its settlement. A function whose selector equals this value is
 // never called back. The zero selector is not a pull-only request: `RequestDecryption` reverts on it
 // with `MissingCallbackSelector`, so a contract that did not set its callback finds out at once.

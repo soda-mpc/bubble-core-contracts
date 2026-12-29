@@ -417,11 +417,11 @@ library MpcCore {
     /// @notice The handle does not carry the type the contract takes it as.
     error InputTypeMismatch(uint256 handle, MPC_TYPE expected);
 
-    function verifyInputOfType(uint256 handle, MPC_TYPE expected, bytes[] memory signatures) private {
+    function verifyInputOfType(uint256 handle, address account, MPC_TYPE expected, bytes[] memory signatures) private {
         if ((handle >> HANDLE_TYPE_SHIFT) & HANDLE_TYPE_BITS != uint256(expected)) {
             revert InputTypeMismatch(handle, expected);
         }
-        GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyInput(handle, msg.sender, signatures);
+        GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyInput(handle, account, signatures);
     }
 
     /// @notice Verifies the evaluators' signatures over a handle the user interactor's ValidateCiphertext
@@ -430,40 +430,82 @@ library MpcCore {
     ///         do not verify.
     /// @dev    The signatures name `msg.sender`, the account that calls the contract, so they verify only in
     ///         a call that account makes: the handle is the input of the contract's caller.
+    ///         A contract that takes gasless calls through an ERC-2771 forwarder must use verifyInputForAccount
+    ///         with its `_msgSender()` instead: in such a call `msg.sender` is the forwarder.
     ///         The verifier keeps no record of used signatures: the same handle verifies again on every call.
     ///         A contract that must take an input only once has to record the handle and refuse it on a later call.
     function verifyInput(gtBool handle, bytes[] memory signatures) internal returns (gtBool) {
-        verifyInputOfType(gtBool.unwrap(handle), MPC_TYPE.SBOOL_T, signatures);
-        return handle;
+        return verifyInputForAccount(handle, msg.sender, signatures);
     }
 
     function verifyInput(gtUint8 handle, bytes[] memory signatures) internal returns (gtUint8) {
-        verifyInputOfType(gtUint8.unwrap(handle), MPC_TYPE.SUINT8_T, signatures);
-        return handle;
+        return verifyInputForAccount(handle, msg.sender, signatures);
     }
 
     function verifyInput(gtUint16 handle, bytes[] memory signatures) internal returns (gtUint16) {
-        verifyInputOfType(gtUint16.unwrap(handle), MPC_TYPE.SUINT16_T, signatures);
-        return handle;
+        return verifyInputForAccount(handle, msg.sender, signatures);
     }
 
     function verifyInput(gtUint32 handle, bytes[] memory signatures) internal returns (gtUint32) {
-        verifyInputOfType(gtUint32.unwrap(handle), MPC_TYPE.SUINT32_T, signatures);
-        return handle;
+        return verifyInputForAccount(handle, msg.sender, signatures);
     }
 
     function verifyInput(gtUint64 handle, bytes[] memory signatures) internal returns (gtUint64) {
-        verifyInputOfType(gtUint64.unwrap(handle), MPC_TYPE.SUINT64_T, signatures);
-        return handle;
+        return verifyInputForAccount(handle, msg.sender, signatures);
     }
 
     function verifyInput(gtUint128 handle, bytes[] memory signatures) internal returns (gtUint128) {
-        verifyInputOfType(gtUint128.unwrap(handle), MPC_TYPE.SUINT128_T, signatures);
-        return handle;
+        return verifyInputForAccount(handle, msg.sender, signatures);
     }
 
     function verifyInput(gtUint256 handle, bytes[] memory signatures) internal returns (gtUint256) {
-        verifyInputOfType(gtUint256.unwrap(handle), MPC_TYPE.SUINT256_T, signatures);
+        return verifyInputForAccount(handle, msg.sender, signatures);
+    }
+
+    /// @notice As verifyInput, for a contract that works out who called it itself, such as one that takes gasless
+    ///         calls through an ERC-2771 forwarder: there `msg.sender` is the forwarder, and `account` is the
+    ///         account the forwarder authenticated.
+    /// @dev    `account` must be the authenticated caller, `msg.sender` or an ERC-2771 `_msgSender()`, and never
+    ///         an address the caller passes in: signatures are public once used and verify again, so anyone could
+    ///         then present another account's input. This holds for every overload.
+    function verifyInputForAccount(gtBool handle, address account, bytes[] memory signatures) internal returns (gtBool) {
+        verifyInputOfType(gtBool.unwrap(handle), account, MPC_TYPE.SBOOL_T, signatures);
+        return handle;
+    }
+
+    /// @dev `account` must be the authenticated caller, never an address the caller passes in.
+    function verifyInputForAccount(gtUint8 handle, address account, bytes[] memory signatures) internal returns (gtUint8) {
+        verifyInputOfType(gtUint8.unwrap(handle), account, MPC_TYPE.SUINT8_T, signatures);
+        return handle;
+    }
+
+    /// @dev `account` must be the authenticated caller, never an address the caller passes in.
+    function verifyInputForAccount(gtUint16 handle, address account, bytes[] memory signatures) internal returns (gtUint16) {
+        verifyInputOfType(gtUint16.unwrap(handle), account, MPC_TYPE.SUINT16_T, signatures);
+        return handle;
+    }
+
+    /// @dev `account` must be the authenticated caller, never an address the caller passes in.
+    function verifyInputForAccount(gtUint32 handle, address account, bytes[] memory signatures) internal returns (gtUint32) {
+        verifyInputOfType(gtUint32.unwrap(handle), account, MPC_TYPE.SUINT32_T, signatures);
+        return handle;
+    }
+
+    /// @dev `account` must be the authenticated caller, never an address the caller passes in.
+    function verifyInputForAccount(gtUint64 handle, address account, bytes[] memory signatures) internal returns (gtUint64) {
+        verifyInputOfType(gtUint64.unwrap(handle), account, MPC_TYPE.SUINT64_T, signatures);
+        return handle;
+    }
+
+    /// @dev `account` must be the authenticated caller, never an address the caller passes in.
+    function verifyInputForAccount(gtUint128 handle, address account, bytes[] memory signatures) internal returns (gtUint128) {
+        verifyInputOfType(gtUint128.unwrap(handle), account, MPC_TYPE.SUINT128_T, signatures);
+        return handle;
+    }
+
+    /// @dev `account` must be the authenticated caller, never an address the caller passes in.
+    function verifyInputForAccount(gtUint256 handle, address account, bytes[] memory signatures) internal returns (gtUint256) {
+        verifyInputOfType(gtUint256.unwrap(handle), account, MPC_TYPE.SUINT256_T, signatures);
         return handle;
     }
 

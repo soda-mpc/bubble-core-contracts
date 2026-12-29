@@ -9,6 +9,7 @@ interface Vm {
     function chainId(uint256 newChainId) external;
     function etch(address target, bytes calldata code) external;
     function expectRevert(bytes calldata revertData) external;
+    function prank(address sender) external;
 }
 
 /// Stands in for a Bubble core contract: records the calldata of the last call and answers with a fixed word, or

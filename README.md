@@ -52,22 +52,32 @@ through any entrypoint of the contract. So credit the burned quantity to `user` 
 recipient the caller passes in, and expect the honest transaction to revert once a front-run has spent the note.
 
 `MpcCore.verifyInput` takes a value Bubble validated off-chain, for the account that calls your contract. That account
-can be a smart account. It names `msg.sender` as the account, so a contract called through an ERC-2771 forwarder calls
-the verifier itself, with its `_msgSender()`, and checks the handle's type (bits 24 to 31) first:
-`GCVerifier(BubbleAddresses.gcDecryptionVerifier()).verifyInput(handle, _msgSender(), signatures)`. Signatures are not
-used up: the same input verifies again in a later call by the same account.
+can be a smart account. It names `msg.sender` as the account. A contract that takes gasless calls through an ERC-2771
+forwarder uses `MpcCore.verifyInputForAccount(handle, _msgSender(), signatures)` instead, because there `msg.sender` is
+the forwarder:
+- The account must be the caller the contract authenticated, never an address passed in as an argument. Signatures are
+  public once used, so anyone could then present another account's input.
+- Validate the input for the user, never for the forwarder: `MpcCore.verifyInput` would take an input validated for the
+  forwarder from anyone who uses it.
+- Signatures are not used up: the same input verifies again in a later call by the same account.
+
+A decryption requested with `PULL_ONLY_CALLBACK_SELECTOR` is never pushed: anyone fetches the signed result and submits
+it, as often as they like. `DecryptionCaller.verifyCallback` keeps the handles, so a function that must run once per
+request calls `clearDecryptHandles(decryptID)` before it acts on the value.
 
 The internal private Ethereum chain (`50505070`) still points at an older core. It still has `OprfMint` and
 `OprfBurn`, but none of `verifyNote`, `verifyInput`, `releaseBlock`, the transient insert grant or `permit` with
-confirmations. There the note API reverts, and **do not call `oprfMint`**: it succeeds, but this package has no way to spend the
-notes it mints.
+confirmations, and it predates pull-only decryption requests. There the note API reverts, and **do not call
+`oprfMint`**: it succeeds, but this package has no way to spend the notes it mints.
 
-`forge test` runs three suites, with no dependencies:
+`forge test` runs four suites, with no dependencies:
 - `test/BubbleAddresses.t.sol` checks the addresses every supported chain resolves to, and that other chains revert.
 - `test/MpcCoreNoteApi.t.sol` pins the calldata of the note-API wrappers (`transientInsertPermission`, `permit` with
   confirmations, `verifyNote`) against recording mocks, and that `verifyNote` reverts when the verifier does.
-- `test/MpcCoreVerifyInput.t.sol` pins the calldata of `verifyInput`, and that each overload refuses a handle of
-  another type.
+- `test/MpcCoreVerifyInput.t.sol` pins the calldata of `verifyInput` and `verifyInputForAccount`, the account each
+  names, and that each overload refuses a handle of another type.
+- `test/DecryptionCaller.t.sol` pins the pull-only selector, and that a result verifies again until its handles are
+  cleared.
 
 ## Layout
 
@@ -84,10 +94,11 @@ Bump `version` in `package.json` when you cut a release.
 
 ### 0.2.0
 
-Matches the Bubble core v2.2.0. Addresses are unchanged on every chain.
+Matches the Bubble core v2.2.0, plus `MpcCore.verifyInputForAccount`, which needs nothing new from the core. Addresses
+are unchanged on every chain.
 
-- Adds `MpcCore.verifyInput` for every type, `PULL_ONLY_CALLBACK_SELECTOR`, `DecryptionCaller.clearDecryptHandles`, and
-  `verifyInput` and `getHandleVersion` in the interfaces.
+- Adds `MpcCore.verifyInput` and `MpcCore.verifyInputForAccount` for every type, `PULL_ONLY_CALLBACK_SELECTOR`,
+  `DecryptionCaller.clearDecryptHandles`, and `verifyInput` and `getHandleVersion` in the interfaces.
 - **Breaking:** the interface `GCDecryptionVerifier` is now `GCVerifier`. `BubbleAddresses.gcDecryptionVerifier()` keeps
   its name.
 - **Breaking:** the `MpcCore.releaseBlock` wrappers are removed. Call
