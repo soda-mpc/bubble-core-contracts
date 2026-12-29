@@ -9,7 +9,7 @@ App creators install this package and import the Solidity sources directly from 
 Install from npm:
 
 ```bash
-npm install @sodalabs/bubble-core-contracts
+npm install @sodalabs/bubble-core-contracts@0.2.0
 ```
 
 ## Usage
@@ -90,7 +90,7 @@ This package intentionally has no `main`, `exports`, or runtime JavaScript API. 
 
 ## Versioning
 
-Bump `version` in `package.json` when you cut a release.
+Bump `version` in `package.json`, and the version in the install command above, when you cut a release.
 
 ### 0.2.0
 
