@@ -31,10 +31,11 @@
     "private-stablecoins",
     "garbled-circuits",
     "mpc",
-    "fhe-alternative",
-    "zk-alternative",
     "evm-privacy",
     "ethereum",
-    "arbitrum"
+    "arbitrum",
+    "one-time-fhe",
+    "fhe",
+    "zk"
   ]
 }
