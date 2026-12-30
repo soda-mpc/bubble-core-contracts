@@ -21,12 +21,8 @@
     "solidity",
     "encrypted-smart-contracts",
     "confidential-computation",
-    "blockchain-payments",
     "private-payments",
     "confidential-transactions",
-    "encrypted-balances",
-    "selective-disclosure",
-    "erc-7984",
     "confidential-tokens",
     "private-stablecoins",
     "garbled-circuits",
@@ -34,8 +30,6 @@
     "evm-privacy",
     "ethereum",
     "arbitrum",
-    "one-time-fhe",
-    "fhe",
-    "zk"
+    "one-time-fhe"
   ]
 }
