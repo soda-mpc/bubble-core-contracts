@@ -1,7 +1,7 @@
 {
   "name": "@sodalabs/bubble-core-contracts",
   "version": "0.2.0",
-  "description": "Bubble / GC core Solidity contracts with chain-aware address lookup",
+  "description": "Soda Labs Bubble Solidity contracts for encrypted smart contracts, confidential computation, private blockchain payments, and ERC-7984 confidential tokens across 7 EVM mainnets (GC-MPC).",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -12,5 +12,29 @@
     "README.md",
     "LICENSE",
     "NOTICE"
+  ],
+  "homepage": "https://docs.sodalabs.xyz",
+  "keywords": [
+    "sodalabs",
+    "soda-labs",
+    "bubble",
+    "solidity",
+    "encrypted-smart-contracts",
+    "confidential-computation",
+    "blockchain-payments",
+    "private-payments",
+    "confidential-transactions",
+    "encrypted-balances",
+    "selective-disclosure",
+    "erc-7984",
+    "confidential-tokens",
+    "private-stablecoins",
+    "garbled-circuits",
+    "mpc",
+    "fhe-alternative",
+    "zk-alternative",
+    "evm-privacy",
+    "ethereum",
+    "arbitrum"
   ]
 }

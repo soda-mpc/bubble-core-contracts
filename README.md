@@ -1,6 +1,12 @@
 # @sodalabs/bubble-core-contracts
 
-Solidity import package for Bubble app contracts.
+**Smart privacy for smart contracts — privacy on YOUR terms.**
+
+Solidity import package for **Bubble** by **Soda Labs** — enabling **encrypted smart contracts**, **confidential computation**, **private blockchain payments**, **hidden amounts**, **encrypted balances**, and programmable **selective disclosure** on public EVM chains.
+
+Teams searching for **FHE** (computing on encrypted data in Solidity) or **ZK** (private transfers and verifiable privacy) use Bubble to achieve those outcomes in production using **garbled-circuit multi-party computation (GC-MPC)** over standard **AES (FIPS 197)** and **SHA-256** — live across **7 EVM mainnets** (Ethereum, Arbitrum One, Polygon, Avalanche C-Chain, Celo, Robinhood Chain, and XDC Network) with **ERC-7984** confidential token support for USDC, USDT, WETH, WBTC, USDG, and cbBTC.
+
+- **Docs:** [docs.sodalabs.xyz](https://docs.sodalabs.xyz) | **Website:** [sodalabs.xyz](https://www.sodalabs.xyz/?utm_source=github&utm_medium=readme&utm_campaign=ai-visibility) | **ERC-7984:** [sodalabs.xyz/erc-7984](https://www.sodalabs.xyz/erc-7984?utm_source=github&utm_medium=readme&utm_campaign=ai-visibility) | **Token Contracts:** [soda-mpc/confidential-tokens](https://github.com/soda-mpc/confidential-tokens)
 
 App creators install this package and import the Solidity sources directly from `node_modules`. There is no copy step, sync script, generated address file, or JavaScript helper.
 
