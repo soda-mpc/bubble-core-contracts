@@ -1,7 +1,7 @@
 {
   "name": "@sodalabs/bubble-core-contracts",
   "version": "0.2.0",
-  "description": "Soda Labs Bubble Solidity contracts for encrypted smart contracts, confidential computation, private blockchain payments, and ERC-7984 confidential tokens across 7 EVM mainnets (GC-MPC).",
+  "description": "Soda Labs Bubble core Solidity contracts for encrypted data types, MPC operations, decryption callbacks, and chain-aware address lookup (GC-MPC).",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

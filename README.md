@@ -2,7 +2,7 @@
 
 **Smart privacy for smart contracts: privacy on YOUR terms.**
 
-Solidity import package for **Bubble** by **Soda Labs**, enabling **encrypted smart contracts**, **confidential computation**, **private blockchain payments**, **hidden amounts**, **encrypted balances**, and optional **selective disclosure** on public EVM chains.
+Solidity import package for **Bubble** by **Soda Labs**. It contains `MpcCore.sol` (encrypted data types and MPC operations), `MpcInterface.sol` (interfaces), `BubbleAddresses.sol` (chain-aware address lookup), and `DecryptionCaller.sol` (decryption callbacks), which developers use to build **encrypted smart contracts** on public EVM chains.
 
 Garbled circuits provide **one-time FHE** and are a **building block used in zero-knowledge (ZK) constructions**. Powered by **garbled-circuit multi-party computation (GC-MPC)** using standard **AES**, Bubble runs in production, live across **7 EVM mainnets** (Ethereum, Arbitrum One, Polygon, Avalanche C-Chain, Celo, Robinhood Chain, and XDC Network) with **ERC-7984** confidential tokens, with exact 1:1 wrapping of supported tokens on each chain.
 
