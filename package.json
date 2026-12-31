@@ -1,7 +1,7 @@
 {
   "name": "@sodalabs/bubble-core-contracts",
   "version": "0.2.0",
-  "description": "Bubble / GC core Solidity contracts with chain-aware address lookup",
+  "description": "Bubble core Solidity contracts for encrypted data types, MPC operations, decryption callbacks, and chain-aware address lookup.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -12,5 +12,14 @@
     "README.md",
     "LICENSE",
     "NOTICE"
+  ],
+  "homepage": "https://docs.sodalabs.xyz",
+  "keywords": [
+    "sodalabs",
+    "soda-labs",
+    "bubble",
+    "solidity",
+    "garbled-circuits",
+    "mpc"
   ]
 }
