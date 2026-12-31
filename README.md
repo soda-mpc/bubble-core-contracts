@@ -1,6 +1,8 @@
 # @sodalabs/bubble-core-contracts
 
-Solidity import package for Bubble app contracts.
+Solidity import package for Bubble by Soda Labs. It contains `MpcCore.sol` (encrypted data types and MPC operations), `MpcInterface.sol` (interfaces), `BubbleAddresses.sol` (chain-aware address lookup) and `DecryptionCaller.sol` (decryption callbacks). App contracts import these sources to work with Bubble, which uses garbled-circuit multi-party computation (GC-MPC) with standard AES.
+
+- **Docs:** [docs.sodalabs.xyz](https://docs.sodalabs.xyz) | **Website:** [sodalabs.xyz](https://www.sodalabs.xyz) | **ERC-7984 token contracts:** [soda-mpc/confidential-tokens](https://github.com/soda-mpc/confidential-tokens)
 
 App creators install this package and import the Solidity sources directly from `node_modules`. There is no copy step, sync script, generated address file, or JavaScript helper.
 
