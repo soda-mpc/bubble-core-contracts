@@ -7,6 +7,11 @@ import {BubbleAddresses} from "../contracts/bubble/BubbleAddresses.sol";
 interface Vm {
     function chainId(uint256 newChainId) external;
     function expectRevert(bytes calldata revertData) external;
+    function readFile(string calldata path) external view returns (string memory);
+    function parseJsonKeys(string calldata json, string calldata key) external pure returns (string[] memory);
+    function parseJsonAddress(string calldata json, string calldata key) external pure returns (address);
+    function parseUint(string calldata stringifiedValue) external pure returns (uint256);
+    function toString(uint256 value) external pure returns (string memory);
 }
 
 /// Exposes the internal library getters so a test can call them and expect reverts.
@@ -52,6 +57,59 @@ contract BubbleAddressesTest {
         harness.gcHandler();
         vm.expectRevert(err);
         harness.gcDecryptionVerifier();
+    }
+
+    function _supportedChainIds() private pure returns (uint256[] memory ids) {
+        ids = new uint256[](10);
+        ids[0] = BubbleAddresses.CHAIN_ETHEREUM;
+        ids[1] = BubbleAddresses.CHAIN_SEPOLIA;
+        ids[2] = BubbleAddresses.CHAIN_ARBITRUM;
+        ids[3] = BubbleAddresses.CHAIN_ARBITRUM_SEPOLIA;
+        ids[4] = BubbleAddresses.CHAIN_POLYGON;
+        ids[5] = BubbleAddresses.CHAIN_PRIVATE_ETHEREUM;
+        ids[6] = BubbleAddresses.CHAIN_CELO;
+        ids[7] = BubbleAddresses.CHAIN_AVALANCHE;
+        ids[8] = BubbleAddresses.CHAIN_ROBINHOOD;
+        ids[9] = BubbleAddresses.CHAIN_XDC;
+    }
+
+    /// Verifies that contracts/bubble/addresses.json and BubbleAddresses.sol agree on every chain and address,
+    /// with no missing or extra entries.
+    function test_addressesJsonMatchesLibrary() external {
+        string memory json = vm.readFile("./contracts/bubble/addresses.json");
+        string[] memory keys = vm.parseJsonKeys(json, "$");
+        uint256[] memory expectedIds = _supportedChainIds();
+
+        require(keys.length == expectedIds.length, "chain count mismatch");
+
+        for (uint256 i = 0; i < keys.length; i++) {
+            uint256 cid = vm.parseUint(keys[i]);
+            string memory prefix = string.concat("$.", keys[i]);
+            string[] memory fieldKeys = vm.parseJsonKeys(json, prefix);
+            require(fieldKeys.length == 3, "unexpected field count");
+
+            address jsonAcl = vm.parseJsonAddress(json, string.concat(prefix, ".gcAcl"));
+            address jsonHandler = vm.parseJsonAddress(json, string.concat(prefix, ".gcHandler"));
+            address jsonVerifier = vm.parseJsonAddress(json, string.concat(prefix, ".gcDecryptionVerifier"));
+
+            require(jsonAcl != address(0) && jsonHandler != address(0) && jsonVerifier != address(0), "zero address");
+            require(jsonAcl != jsonHandler && jsonAcl != jsonVerifier && jsonHandler != jsonVerifier, "duplicate address");
+
+            _assertChain(cid, jsonAcl, jsonHandler, jsonVerifier);
+        }
+
+        // Also assert every CHAIN_* constant is present as a key in the JSON map.
+        for (uint256 i = 0; i < expectedIds.length; i++) {
+            string memory expectedKey = vm.toString(expectedIds[i]);
+            bool found = false;
+            for (uint256 j = 0; j < keys.length; j++) {
+                if (keccak256(bytes(keys[j])) == keccak256(bytes(expectedKey))) {
+                    found = true;
+                    break;
+                }
+            }
+            require(found, "missing chain in addresses.json");
+        }
     }
 
     function test_celoMainnet() external {
