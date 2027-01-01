@@ -82,6 +82,7 @@ confirmations, and it predates pull-only decryption requests. There the note API
 ## Layout
 
 - `contracts/bubble/BubbleAddresses.sol` - on-chain address registry keyed by `block.chainid`
+- `contracts/bubble/addresses.json` - machine-readable JSON address map keyed by chain ID (verified against `BubbleAddresses.sol` by `forge test`)
 - `contracts/bubble/MpcInterface.sol` - interfaces for deployed Bubble core contracts
 - `contracts/bubble/MpcCore.sol` - app library for Bubble operations
 - `contracts/bubble/DecryptionCaller.sol` - helper base contract for decryption callbacks

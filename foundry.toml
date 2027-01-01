@@ -5,3 +5,4 @@ out = "out"
 cache_path = "cache"
 libs = []
 solc_version = "0.8.26"
+fs_permissions = [{ access = "read", path = "./contracts/bubble/addresses.json" }]
